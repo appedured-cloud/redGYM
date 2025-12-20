@@ -1,0 +1,936 @@
+@charset "UTF-8";
+/* 編碼一定要在第一行 */
+@import url('https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Caveat+Brush&display=swap');
+
+@font-face {
+    font-family: "CreakingCrypt-Regular";
+    font-family: "Creepster", sans-serif;
+    src: url(../webfonts/CreakingCrypt-Regular.woff2);
+}
+
+:root {
+    /* 灰階色 */
+    --charcoal: #111;
+    --dark: #444;
+    --gary: #999;
+    --light: #f1f1f1;
+
+    /* 背景色 */
+    --bg-1: #F4F1E1;
+    --bg-2: #E3D3B3;
+    --bg-3: #F5F5F5;
+
+    /* 輔助色 */
+    --secondary-1: #6D4C41;
+    --secondary-2: #D7C49E;
+    --secondary-3: #A8D08D;
+    --secondary-4: #2F4F4F;
+
+    /* 圓角 */
+    --radius-full: 99px;
+    --radius-card: 20px;
+
+    /* 字級 */
+    --font-xl: 2rem;
+    --font-lg: 1.4rem;
+    --font-md: 1.2rem;
+    --font-sm: 0.8rem;
+}
+
+
+
+* {
+    box-sizing: border-box;
+    /* 不累加邊框與內距 */
+    /* 外距還是會增加 */
+}
+
+html,
+body,
+div,
+span,
+applet,
+object,
+iframe,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+blockquote,
+pre,
+a,
+abbr,
+acronym,
+address,
+big,
+cite,
+code,
+del,
+dfn,
+em,
+img,
+ins,
+kbd,
+q,
+s,
+samp,
+small,
+strike,
+strong,
+sub,
+sup,
+tt,
+var,
+b,
+u,
+i,
+center,
+dl,
+dt,
+dd,
+ol,
+ul,
+li,
+fieldset,
+form,
+label,
+legend,
+table,
+caption,
+tbody,
+tfoot,
+thead,
+tr,
+th,
+td,
+article,
+aside,
+canvas,
+details,
+embed,
+figure,
+figcaption,
+footer,
+header,
+hgroup,
+menu,
+nav,
+output,
+ruby,
+section,
+summary,
+time,
+mark,
+audio,
+video {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    font-size: 100%;
+    /* = 1rem */
+    font: inherit;
+    vertical-align: baseline;
+}
+
+/* 重置字體 */
+body {
+    font-family:
+        /*英文*/
+        -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Ubuntu, "Helvetica Neue", Helvetica, Arial,
+        /*中文*/
+        "蘋方-繁", "PingFang TC", "黑體-繁", "Heiti TC", "微軟正黑體", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+    line-height: 1.5;
+}
+
+/* 重置標題 */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-weight: normal;
+}
+
+/* 重置列表 */
+ul,
+ol {
+    list-style: none;
+}
+
+/* 平滑滾動效果 */
+html,body {
+    scroll-behavior: smooth;
+}
+
+/* 重置圖片 */
+img {
+    display: block;
+    width: 100%;
+}
+
+/* 重置連接 */
+a {
+    display: block;
+    color: var(--dark);
+    text-decoration: none;
+}
+
+/* ----------------------------頁首區---------------------------- */
+#navbar {
+    position: fixed; /* 固定在視窗頂部 */
+    z-index: 999; /* 確保頁首層級最高，避免被其他元素遮蓋 */
+    top: 0; /* 保持在頂部 */
+    left: 0; /* 左邊對齊 */
+    width: 100%; /* 頁首寬度佔滿整個螢幕 */
+    background-color: rgba(255, 255, 255, 0.4);
+    text-align: center;  /* 置中內容 */
+    padding: 20px 0;
+
+    /* 子元素主軸貼齊頭尾 */
+    & .logo {
+        width: 65px;
+        margin: -15px auto;  /* logo 置中 */
+    }
+
+    & .navigation {
+        & .icon {
+            display: flex;
+            justify-content: flex-end; /* 主軸水平靠右 */
+
+            & a {
+                width: 35px;
+                height: 35px;
+                margin: -50px 10px;
+                transition: 0.35s;
+            }
+
+            & .icon-fb {
+                background-image: url(../images/icon-fb.svg);
+            }
+
+            & .icon-ig {
+                background-image: url(../images/icon-ig.svg);
+            }
+
+            & .icon-YT {
+                background-image: url(../images/icon-yt.svg);
+            }
+
+            & .icon-fb:hover {
+                background-image: url(../images/icon-fb-hover.svg);
+            }
+
+            & .icon-ig:hover {
+                background-image: url(../images/icon-ig-hover.svg);
+            }
+
+            & .icon-YT:hover {
+                background-image: url(../images/icon-yt-hover.svg);
+            }
+        }
+
+        & .menu {
+            font-family: "Creepster";
+            display: flex;
+            justify-content: center; /* 內容置中 */
+            background-color: rgba(255, 255, 255, 0.1);
+            box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2),
+                inset -1px -1px 2px rgba(0, 0, 0, 0.2);
+            border-radius: var(--radius-full); /* 左右完全圓(膠囊型) */
+            border: 1px solid rgba(255, 255, 255, 0.2); /* 邊框功能(玻璃厚度) */
+            backdrop-filter: blur (5px);
+            padding: 0 20px;
+            margin-top: 10px;
+
+            /* filter: drop-shadow(10px 10px 10 px #000); */
+            /* text-shadow: 5px 5px 2px #000 ; */
+
+            & a {
+                margin: 10px;
+
+                border-bottom: 3px transparent solid;
+                transform: .35px;
+
+                &:hover {
+                    color: var(--charcoal);
+                    border-bottom: 3px var(--charcoal) solid;
+                }
+            }
+        }
+    }
+}
+
+/* ----------------------------共用區---------------------------- */
+section {
+    display: flex;
+    flex-direction: column;
+    /* 主軸:垂直 */
+    justify-content: center;
+    /* 主軸:(垂直)置中 */
+    align-items: center;
+    /* 主軸(水平)置中 */
+    height: 100vh;
+    gap: 30px; /* 子元素共用間距 */
+}
+/* 標題區 */
+.title {
+    /* margin-bottom: 30px; */
+
+    & h2,
+    & h3 {
+        text-align: center;
+    }
+
+    & h2 {
+        position: relative;
+        font-family:"Noto Sans TC", cursive;
+        font-size: 2rem;
+        border-bottom: 2px solid var(--dark);
+        margin-bottom: 0.5rem;
+
+        &::before {
+            content: "";
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            width: 12px;
+            height: 12px;
+            background-color: var(--charcoal);
+            border-radius: 50%;
+        }
+        &::after {
+            content: "";
+            position: absolute;
+            bottom: 5px;
+            right: -15px;
+            width: 15px;
+            height: 15px;
+            background-color: var(--charcoal);
+            border-radius: 50%;
+        }
+    }
+
+    & h3 {
+        font-family: "Creepster", sans-serif;
+        font-optical-sizing: auto;
+        font-weight: 200;
+        font-size: 1.2rem;
+    }
+}
+.title-item {
+    font-size: 1.4rem;
+    font-weight: 500;
+}
+
+/* 共用按鈕區 */
+.btn-more {
+    background-color: var(--secondary-3);
+    color: var(--light);
+    display: inline-block;
+    align-items: center;
+    text-align: center;
+    padding: 10px 20px;
+    border-radius: var(--radius-full);
+    transition: .45s;
+}
+.btn-more:hover {
+    background-color: var(--secondary-4);
+}
+
+#gotop {
+    position: fixed;
+    right: 30px;
+    bottom: 50px;
+
+    width: 50px;
+    height: 50px;
+    border-radius: var(--radius-full);
+
+    /* <button>標籤預設值 */
+    border: none;
+    background-color: var(--secondary-4);
+    cursor: pointer;
+}
+
+/* 列表區 */
+.list-box {
+    display: flex;
+    width: 80%;
+    max-width: 1200px;
+    gap: 30px;
+}
+.list-box .item {
+    flex: 1;
+    border: 2px solid var(--secondary-3);
+    border-radius: 20px;
+    overflow: hidden;
+    /* margin: 0 15px; */
+}
+
+/* ----------------------------主要內容區---------------------------- */
+/* 圖片透明度 */
+#banner {
+    position: relative;
+    width: 100%;/* 保證圖片寬度撐滿容器 */
+    opacity: 0.8;/* 透明度 */
+    display: block;
+    overflow: hidden;
+}
+#banner figure {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+}
+#banner figure img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* 自動裁切並保持比例 */
+    object-position: center; /* 置中裁切位置 */
+    display: block;
+}
+/* 文字區塊 */
+.banner-content {
+    position: absolute; /* 讓文字區塊可以相對於 #banner 定位 */
+    display: flex;
+    top: 75%; /* 垂直置中：父容器高度的 50% */
+    left: 6%; /* 靠左 */
+    transform: translateY(-50%); /* 文字完全垂直置中 */
+    color: var(--secondary-1); /* 文字顏色 */
+    text-align: left;
+    max-width: 300px;    /* 限制區塊寬度（按鈕會等寬）*/
+    background: var(--bg-2); /* 半透明黑色，可調 */
+    padding: 20px 30px;
+    border-radius: var(--radius-full); /* 圓弧效果 */
+    display: inline-block; /* 背景只包住文字 */
+}
+#banner .title h2 {
+    font-size: 2em;
+    margin: 0;
+}
+#banner .title h3 {
+    font-size: 1.2em; 
+    margin: 0;
+}
+.banner-content h2,
+.banner-content h3 {
+    font-family: "Anton", sans-serif;
+    letter-spacing: 1px; 
+}
+
+/* ---------------------------- 相關影片 ---------------------------- */
+/* 讓 banner 區塊佔滿整個視窗 */
+#banner {
+    position: relative;  /* 讓 figure 可以定位 */
+    width: 100%;         /* 寬度 100%，佔滿整個頁面寬度 */
+    height: 100vh;       /* 高度 100vh，佔滿整個視窗高度 */
+    overflow: hidden;    /* 隱藏超出範圍的內容 */
+}
+
+/* 讓 figure 佔滿整個 banner 區塊 */
+#banner figure {
+    margin: 0;           /* 去掉 figure 的默認外邊距 */
+    padding: 0;          /* 去掉 padding */
+    height: 100%;        /* 讓 figure 高度填滿 banner */
+    width: 100%;         /* 讓 figure 寬度填滿 banner */
+}
+
+/* 讓 video 佔滿整個區塊並保持比例 */
+#banner video {
+    object-fit: cover;   /* 讓視頻填滿區域並保持比例，裁切多餘部分 */
+    width: 100%;         /* 寬度 100% */
+    height: 100%;        /* 高度 100% */
+    display: block;      /* 去掉 video 底部的空白間距 */
+}
+
+/* ----------------------------  服務項目 ---------------------------- */
+#service {
+    background-color: var(--bg-2);
+    height: auto;
+    padding: 100px 0;
+}
+#service .list-box {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 一排 3 個 */
+    gap: 30px; /* 每個的間距 */
+}
+
+.item {
+    width: 100%;
+    height: 350px;
+    margin-bottom: 20px;
+    position: relative;
+    overflow: hidden;
+    display: inline-block;
+    vertical-align: top;
+}
+
+/* ----- 影片設定：一開始占滿整個區塊 ----- */
+.item .video-container video {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: all 0.5s ease;
+}
+
+/* ----- 標題 h2, h3 疊在影片上方置中 ----- */
+.item h2,
+.item h3 {
+    position: absolute;
+    z-index: 2;
+    width: 100%;
+    text-align: center;
+    color: #fff;
+    margin: 0;
+    padding: 10px 0;
+    text-shadow: 0 0 8px rgba(0,0,0,0.8);
+}
+
+.item h2 {
+    top: 20px;
+    font-size: 24px;
+}
+
+.item h3 {
+    top: 60px;
+    font-size: 16px;
+}
+
+/* ----- 文字 p：只顯示上半部  ----- */
+.item .description {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    max-height: 0;
+    overflow: hidden;
+    padding: 0 15px;
+    background: rgba(0,0,0,0.65);
+    color: #fff;
+    transition: max-height 0.6s ease;
+}
+
+/* ----- 滑過區塊時：展開文字 ----- */
+.item:hover .description {
+    max-height: 250px; /* 根據你需求調整高度 */
+}
+
+/* ----- 滑過時影片往下移、顯示中間部分、負片效果 ----- */
+.item:hover .video-container video {
+    top: 30%;
+    transform: translate(-50%, -30%);
+    filter: invert(100%);
+}
+
+
+/*  手機版  */
+@media (max-width: 768px) {
+    #service .list-box {
+        grid-template-columns: 1fr;
+    }
+
+    #service .list-box .item {
+        height: 350px;
+    }
+
+    #service .list-box .item:hover video {
+        height: 140px;
+    }
+
+    #service .list-box .item:hover .text-box {
+        height: 210px;
+    }
+}
+
+
+/* ----------------------------  關於我們------- */
+#about {
+    position: relative;
+    background-color: var(--bg-3);
+}
+.mySwiper {
+    width: 100%;
+    padding: 80px 0;
+}
+.swiper-slide {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: 0.4s;
+}
+.swiper-slide img {
+    width: 100%;
+    height: 80%;
+    object-fit: cover;
+    border-radius: 15px;
+    transition: 0.4s;
+    opacity: 0.5;
+    transform: scale(0.8);
+}
+/* 中間最大 */
+.swiper-slide-active img {
+    transform: scale(1);
+    opacity: 1;
+}
+/* 左右縮小、半透明 */
+.swiper-slide img {
+    transform: scale(0.8);
+    opacity: 0.5;
+}
+
+/* 讓 active 的優先 (覆蓋上面) */
+.swiper-slide-active img {
+    transform: scale(1);
+    opacity: 1;
+}
+
+/* 左右箭頭調整 */
+.swiper-button-next,
+.swiper-button-prev {
+    color: #fff;
+    text-shadow: 0 0 5px black;
+}
+
+@media(max-width: 640px) {
+    #content {
+        height: auto;
+        /* 取消桌機板的100vh */
+        padding: 100px 0;
+        /* padding會包含背景，且不會改變座標 */
+    }
+}
+
+
+/* -------最新消息------- */
+#news {
+    background-color: var(--bg-1);
+}
+#news a:hover figure {
+    filter: brightness(70%);
+}
+#news a:hover .content {
+    background-color: var(--light);
+}
+#news figure {
+    height: 30vh;
+    transition: .45s;/* 轉場效果要寫在有變化的元素身上 */
+}
+#news img {
+    object-fit: cover;
+    height: 100%;
+    /* w100% 在 reset中已設定 */
+}
+#news .content {
+    padding: 15px 20px;
+    transition: .45s;/* 轉場效果要寫在有變化的元素身上 */
+}
+#news p {
+    text-align: justify; /* 齊行 */
+
+    /* 多行省略 */
+    overflow: hidden; /* 超過p區塊隱藏 */
+    text-overflow: ellipsis; /* 文字超過範圍出現省略號 */
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+
+/* 平板 */
+@media (max-width: 1024px) {
+    #news .item:last-child {
+        display: none;
+    }
+}
+
+/* 手機 */
+@media (max-width: 640px) {
+    #news .item:nth-child(n+2) {
+        display: none;
+        height: 60vh;
+        /* 取消桌機板的100vh */
+        padding: 100px 0;
+        /* padding會包含背景，且不會改變座標 */
+    }
+}
+
+/* 聯絡我們 */
+#content {
+    position: relative;
+    overflow: clip;
+    /* 溢位時剪裁 */
+    background-color: var(--bg-1);
+    height: 100vh; /* 不管長輩直接抓視窗高度 */
+
+    & .content {
+        display: flex;
+        width: 70%;
+
+        & .address {
+            flex: 1;
+            /* 父元素一定要設寬度，讓子元素有均分的依據 */
+
+            & h1 {
+                font-size: 1.4rem;
+                margin-bottom: 10px;
+            }
+
+            & address {
+                margin-bottom: 20px;
+
+                & p {
+                    font-size: 0.85rem;
+                }
+            }
+
+            & iframe {
+                width: 400px;
+                height: 300px;
+            }
+
+            /* 平板 */
+            @media (max-width: 1024px) {
+
+                & iframe {
+                    width: 250px;
+                    height: 300px;
+                }
+            }
+        }
+
+        & form {
+            flex: 1;
+
+            &>* {
+                /* 指定下一層的所有元素 */
+                display: block;
+            }
+
+            & label {
+                margin: 12px 0 6px;
+                /* 上 左右 下 */
+            }
+
+            & input,
+            textarea {
+                width: 100%;
+                border: 2px solid var(--secondary-3);
+                /* 邊框 */
+                font-size: 1rem;
+                /* 使用者輸入的值的字級 */
+                padding: 10px;
+                /* 邊框與文字之間的內距 */
+                color: var(--secondary-4);
+                /* 值得字色 */
+                border-radius: 6px;
+                /* 圓角 */
+
+                &:focus {
+                    outline: 2px solid var(--secondary-3);
+                    /* 外邊框 */
+                }
+
+                &::placeholder {
+                    color: var(--secondary-3);
+                }
+            }
+        }
+    }
+
+    /* 手機 */
+    @media(max-width: 640px) {
+        & .content {
+            flex-direction: column;
+        }
+    }
+
+    & .flower-r {
+        position: absolute;
+        left: -80px;
+        bottom: -150px;
+        transform: scale(70%) rotate(-10deg);
+    }
+
+    & .flower-w {
+        position: absolute;
+        right: -40px;
+        top: -30px;
+        transform: scale(80%) rotate(-40deg);
+    }
+
+    /* 手機 */
+    @media(max-width: 640px) {
+        & figure {
+            display: none;
+        }
+    }
+}
+
+/* 手機 */
+@media(max-width: 640px) {
+    #content {
+        height: auto;
+        /* 取消桌機板的100vh */
+        padding: 100px 0;
+        /* padding會包含背景，且不會改變座標 */
+    }
+}
+
+/* css btn */
+.btn-main {
+    /* position relative */
+    /* outline: none; */
+    /* text-decoration: none; */
+    border-radius: 99px;
+    display: flex !important;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    /* text-transform: uppercase; 強制英文字母大寫 */
+    height: 60px;
+    width: 210px;
+    /* opacity: 1;透明度 */
+    background-color: #ffffff;
+    border: 2px solid var(--secondary-3);
+
+    margin: 20px auto 0;
+    /* 上(20) 左右(auto) 下(0) */
+    transition: 0.35s;
+}
+.btn-main span {
+    color: var(--secondary-4);
+    font-size: 12px;
+    /* font-weight: 500; */
+    letter-spacing: 1rem;
+    padding-left: 1rem;
+    /* 平衡字距的空間 */
+}
+.btn-main:hover {
+    animation: rotate 0.7s ease-in-out both;
+    background-color: var(--secondary-3);
+    transform: rotate(30deg);
+    /* 無用語法，因為both:不抓 keyframs重複屬性，不會套用 */
+}
+.btn-main:hover span {
+    animation: storm 0.7s ease-in-out both;
+    animation-delay: 0.06s;
+}
+@keyframes rotate {
+    0% {
+        transform: rotate(0deg)
+            /* translate3d(0, 0, 0) */
+        ;
+    }
+
+    25% {
+        transform: rotate(3deg)
+            /* translate3d(0, 0, 0) */
+        ;
+    }
+
+    50% {
+        transform: rotate(-3deg)
+            /* translate3d(0, 0, 0) */
+        ;
+    }
+
+    75% {
+        transform: rotate(1deg)
+            /* translate3d(0, 0, 0) */
+        ;
+    }
+
+    100% {
+        transform: rotate(0deg)
+            /* translate3d(0, 0, 0) */
+        ;
+    }
+}
+@keyframes storm {
+    0% {
+        transform: translate3d(0, 0, 0)
+            /* translateZ(0) */
+        ;
+    }
+
+    25% {
+        transform: translate3d(4px, 0, 0)
+            /* translateZ(0) */
+        ;
+    }
+
+    50% {
+        transform: translate3d(-3px, 0, 0)
+            /* translateZ(0) */
+        ;
+    }
+
+    75% {
+        transform: translate3d(2px, 0, 0)
+            /* translateZ(0) */
+        ;
+    }
+
+    100% {
+        transform: translate3d(0, 0, 0)
+            /* translateZ(0) */
+        ;
+    }
+}
+
+/* 頁尾區 */
+footer {
+    display: flex;
+    justify-content: space-between;
+    background-color: var(--secondary-3);
+    padding: 20px;
+
+    & h2 {
+        font-size: 1.4rem;
+
+        & span {
+            font-family: "Caveat Brush", cursive;
+            font-size: 1rem;
+            padding-left: 0.5rem;
+        }
+    }
+
+    & nav>ul {
+        /* > 指定第一層 */
+        display: flex;
+
+        &>li {
+            margin: 0 1rem;
+        }
+    }
+
+    & small {
+        align-self: flex-end;
+    }
+}
+
+/* 手機 */
+@media(max-width: 640px) {
+    footer {
+        flex-direction: column;
+
+        & nav {
+            display: none;
+        }
+
+        & small {
+            align-self: flex-start;
+        }
+    }
+}
+
+/* 平板 */
+@media (max-width: 1024px) {}
+
+/* 手機 */
+@media(max-width: 640px) {}
