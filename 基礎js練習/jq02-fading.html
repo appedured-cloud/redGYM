@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fading淡出淡入</title>
+<!-- css樣式 -->
+<style>
+    div {
+        width: 150px; 
+        height: 150px;
+        margin: 20px 0;
+        text-align: center;
+        line-height: 150px;
+    }
+    #box1 { background-color: #c0ffea; display: none;}
+    #box2 { background-color: #d8c0ff;}
+    #box3 { background-color: #c0e1ff;}
+    #box4 { background-color: #ff6200;}
+</style>
+</head>
+<body>
+    <button>按我</button>
+    <!-- div#box$*4 -->
+    <div id="box1">fadeIn</div>
+    <div id="box2">fadeOut</div>
+    <div id="box3">fadeToggle</div>
+    <div id="box4">fadeTo</div>
+
+
+
+    <script src="./jquery-3.7.1.min.js"></script>
+    <script>
+        jQuery(document).ready( function(){
+
+            $('button').click( function(){
+                $('#box1').fadeIn(1000);
+                $('#box2').fadeOut(2000);
+                $('#box3').fadeToggle('slow');
+                $('#box4').fadeTo('fast' , .5);
+            } );
+
+        } );
+
+        // jQuery(); = $();
+        // jQuery(document).ready(); 簡寫 => $();
+    </script>
+</body>
+</html>

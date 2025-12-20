@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>jq-append在結尾加入內容</title>
+    <!-- 先載入jquery原生碼(瀏覽器不懂jq，所以要先執行) -->
+    <script src="./jquery-3.7.1.min.js"></script>
+    <!-- 自訂的jq語法 -->
+    <script>
+        // 1. $(); ==  $(document).ready();
+        // 2. function(){} == 函式=下一步驟小房間
+        // 3. $('button'); == 取得<button>元素
+        // 4. click() == 偵測到click動作
+
+        $( function () {
+            $('button') . click ( function(){
+                $('h2') . append ('加入的內容。');
+            } );
+        } );
+
+    </script>
+</head>
+
+<body>
+    <button>按我</button>
+
+    <h2>原本的文字。</h2>
+    <h2>原本的文字。</h2>
+    <h2>原本的文字。</h2>
+</body>
+
+</html>
